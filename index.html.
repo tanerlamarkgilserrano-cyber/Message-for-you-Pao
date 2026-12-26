@@ -1,0 +1,582 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Paola | Happy 18th Birthday</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #fffaf0;
+  --paper: #fffdf7;
+  --yellow: #f2cf69;
+  --gold: #c99b42;
+  --brown: #665238;
+  --soft: #f8edce;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--brown);
+  background:
+    radial-gradient(circle at 10% 15%, #fff0b8, transparent 30%),
+    radial-gradient(circle at 90% 80%, #f5df9e, transparent 30%),
+    #fff8e9;
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+button { font-family: inherit; }
+
+#petals {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.petal {
+  position: absolute;
+  top: -30px;
+  color: #d9ad4c;
+  opacity: .6;
+  animation: falling linear infinite;
+}
+
+@keyframes falling {
+  to { transform: translateY(110vh) rotate(450deg); }
+}
+
+.corner-flower {
+  position: fixed;
+  z-index: 0;
+  pointer-events: none;
+  font-size: 30px;
+  animation: floating 5s ease-in-out infinite;
+}
+
+.flower-a { top: 5%; left: 4%; }
+.flower-b { bottom: 6%; right: 4%; animation-delay: 2s; }
+.flower-c { top: 45%; right: 2%; font-size: 20px; }
+
+@keyframes floating {
+  50% { transform: translateY(-13px) rotate(12deg); }
+}
+
+/* Pages */
+
+.page {
+  display: none;
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  padding: 65px 20px 150px;
+  align-items: center;
+  justify-content: center;
+}
+
+.page.active {
+  display: flex;
+  animation: fadeIn .65s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.paper {
+  width: min(760px, 100%);
+  padding: 48px clamp(22px, 6vw, 65px);
+  background: var(--paper);
+  border: 1px solid #ddc27e;
+  outline: 4px double #e7d5a4;
+  outline-offset: 6px;
+  border-radius: 5px;
+  box-shadow: 0 18px 45px #765a251c;
+  position: relative;
+}
+
+.paper:before,
+.paper:after {
+  content: "✦";
+  position: absolute;
+  color: var(--gold);
+  font-size: 23px;
+}
+
+.paper:before { top: 14px; left: 17px; }
+.paper:after { bottom: 14px; right: 17px; }
+
+.center { text-align: center; }
+
+.eyebrow {
+  color: #aa843b;
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  color: #b58a37;
+  font-size: clamp(43px, 8vw, 66px);
+  line-height: 1.2;
+  margin: 12px 0;
+}
+
+h1, h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  color: #755c32;
+}
+
+h1 {
+  font-size: clamp(28px, 6vw, 45px);
+  line-height: 1.25;
+}
+
+h2 { font-size: 30px; }
+
+.subtitle {
+  font-size: 20px;
+  font-style: italic;
+  color: #927b55;
+}
+
+.divider {
+  color: #c69b47;
+  text-align: center;
+  letter-spacing: 8px;
+  margin: 25px 0;
+  font-size: 21px;
+}
+
+.cover-text {
+  max-width: 450px;
+  margin: 20px auto;
+  font-size: 21px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.primary, .secondary {
+  border-radius: 30px;
+  padding: 12px 26px;
+  margin: 7px;
+  font-size: 17px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.primary {
+  border: 1px solid #c69b47;
+  color: white;
+  background: linear-gradient(135deg, #e8c65f, #c99b42);
+  box-shadow: 0 5px 14px #bd963d30;
+}
+
+.secondary {
+  color: #987331;
+  background: #fffaf0;
+  border: 1px solid #d7b76b;
+}
+
+.primary:hover, .secondary:hover {
+  transform: translateY(-3px);
+}
+
+/* Photo */
+
+.photo-frame {
+  width: min(440px, 100%);
+  padding: 10px;
+  margin: 25px auto;
+  background: #fff8e6;
+  border: 1px solid #d7b65f;
+  box-shadow: 0 8px 24px #6b512322;
+}
+
+.photo-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Letter */
+
+.message {
+  font-size: 20px;
+  line-height: 1.7;
+  color: #65543c;
+  text-align: left;
+}
+
+.message p { margin: 0 0 19px; }
+.message strong { color: #98732e; }
+
+.signature {
+  font-family: 'Great Vibes', cursive;
+  color: #a77d32;
+  font-size: 43px;
+  text-align: right;
+  margin-top: 10px;
+}
+
+.signoff {
+  text-align: right;
+  font-style: italic;
+  font-size: 19px;
+}
+
+/* Music */
+
+.music {
+  position: fixed;
+  top: 13px;
+  right: 13px;
+  z-index: 20;
+  border: 1px solid #d3ae58;
+  background: #fffaf0;
+  color: #94702f;
+  border-radius: 30px;
+  padding: 10px 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px #71542120;
+}
+
+/* Animated characters */
+
+.characters {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 12px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.character {
+  width: clamp(85px, 14vw, 155px);
+  animation: characterFloat 3.5s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.character.girl { animation-delay: 1.2s; }
+
+@keyframes characterFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.character svg {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 5px 5px #71542120);
+}
+
+.caption {
+  text-align: center;
+  color: #96783e;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+@media(max-width: 600px) {
+  .page { padding: 60px 17px 125px; }
+  .paper { padding: 40px 22px; }
+  .message { font-size: 18px; }
+  .character { width: 82px; }
+  .caption { font-size: 10px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="petals"></div>
+<div class="corner-flower flower-a">🌻</div>
+<div class="corner-flower flower-b">🌼</div>
+<div class="corner-flower flower-c">✧</div>
+
+<audio id="music" loop preload="auto">
+  <source src="18%20VIOLIN%20COVER%20One%20Direction%2010YearsOfOneDirection.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" id="musicButton" onclick="toggleMusic()">♫ Play music</button>
+
+<!-- LEFT CHARACTER: BOY WITH GIFT AND FLOWERS -->
+<div class="characters">
+  <div class="character boy">
+    <svg viewBox="0 0 150 210" aria-label="Illustrated boy with gift and flowers">
+      <!-- Bouquet -->
+      <path d="M26 85 L39 145 M39 85 L39 145 M49 85 L42 145" stroke="#66884e" stroke-width="3" fill="none"/>
+      <path d="M39 110 Q19 95 18 113 Q29 123 39 110" fill="#91a76b"/>
+      <g fill="#f1cb57">
+        <ellipse cx="38" cy="48" rx="7" ry="16"/>
+        <ellipse cx="38" cy="48" rx="7" ry="16" transform="rotate(60 38 48)"/>
+        <ellipse cx="38" cy="48" rx="7" ry="16" transform="rotate(120 38 48)"/>
+        <ellipse cx="38" cy="48" rx="7" ry="16" transform="rotate(180 38 48)"/>
+        <ellipse cx="38" cy="48" rx="7" ry="16" transform="rotate(240 38 48)"/>
+        <ellipse cx="38" cy="48" rx="7" ry="16" transform="rotate(300 38 48)"/>
+      </g>
+      <circle cx="38" cy="48" r="7" fill="#754d2d"/>
+
+      <!-- Body -->
+      <path d="M54 102 Q75 88 98 102 L110 165 Q76 180 44 165Z" fill="#edcf79" stroke="#bd984c" stroke-width="2"/>
+      <path d="M73 99 L78 115 L85 99" fill="#fff9e8"/>
+      <path d="M78 115 L78 167" stroke="#c39b50" stroke-width="2"/>
+
+      <!-- Legs -->
+      <path d="M57 164 L55 193 L70 193 L73 167" fill="#e9bd8e"/>
+      <path d="M84 167 L88 193 L103 193 L99 164" fill="#e9bd8e"/>
+      <path d="M53 190 L73 190 L74 201 L48 201 Q47 194 53 190" fill="#685443"/>
+      <path d="M87 190 L104 190 Q111 195 109 201 L87 201Z" fill="#685443"/>
+
+      <!-- Arms -->
+      <path d="M54 111 Q37 123 43 143" stroke="#efc59b" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M99 111 Q116 125 111 143" stroke="#efc59b" stroke-width="11" fill="none" stroke-linecap="round"/>
+
+      <!-- Gift -->
+      <rect x="96" y="137" width="37" height="32" rx="3" fill="#d77965" stroke="#a95448" stroke-width="2"/>
+      <path d="M111 137 V169 M96 147 H133" stroke="#f5d36d" stroke-width="6"/>
+      <path d="M114 137 Q97 116 106 119 Q119 119 114 137 M114 137 Q132 115 126 119 Q111 119 114 137" fill="#f2d06b" stroke="#b58c3f"/>
+
+      <!-- Head -->
+      <circle cx="77" cy="67" r="34" fill="#f1c69c" stroke="#bd9069" stroke-width="2"/>
+      <path d="M43 66 Q37 25 72 28 Q106 15 112 52 Q101 42 88 42 Q68 57 48 69Z" fill="#4b352e"/>
+      <path d="M50 46 Q65 26 81 34" stroke="#4b352e" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <ellipse cx="65" cy="70" rx="3" ry="4" fill="#49352d"/>
+      <ellipse cx="89" cy="70" rx="3" ry="4" fill="#49352d"/>
+      <path d="M69 84 Q77 92 85 84" stroke="#a75d50" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="57" cy="82" r="5" fill="#e99b8d" opacity=".7"/>
+      <circle cx="97" cy="82" r="5" fill="#e99b8d" opacity=".7"/>
+    </svg>
+    <div class="caption">A little gift for you ♡</div>
+  </div>
+
+  <!-- RIGHT CHARACTER: GIRL -->
+  <div class="character girl">
+    <svg viewBox="0 0 150 210" aria-label="Illustrated girl in a yellow dress">
+      <!-- Hair behind -->
+      <path d="M38 78 Q23 17 76 20 Q130 16 120 83 L119 151 L103 145 L104 70 L51 69 L50 146 L34 151Z" fill="#71452f"/>
+
+      <!-- Legs -->
+      <path d="M56 161 L55 194 L70 194 L73 164" fill="#efc59e"/>
+      <path d="M84 164 L88 194 L103 194 L99 161" fill="#efc59e"/>
+      <path d="M52 191 L73 191 L75 201 L47 201Z" fill="#b67d6c"/>
+      <path d="M88 191 L106 191 L110 201 L89 201Z" fill="#b67d6c"/>
+
+      <!-- Dress -->
+      <path d="M53 99 Q76 89 99 99 L120 166 Q76 179 31 166Z" fill="#f1d16e" stroke="#c49a43" stroke-width="2"/>
+      <path d="M67 100 Q76 115 85 100" fill="#fff8e8"/>
+      <path d="M76 115 V168" stroke="#d1a94d" stroke-width="2"/>
+
+      <!-- Arms -->
+      <path d="M53 108 Q35 122 39 143" stroke="#efc59e" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M99 108 Q115 121 111 142" stroke="#efc59e" stroke-width="11" fill="none" stroke-linecap="round"/>
+
+      <!-- Head -->
+      <ellipse cx="76" cy="64" rx="34" ry="39" fill="#f2cda9" stroke="#bd9069" stroke-width="2"/>
+      <path d="M42 64 Q36 22 73 22 Q112 15 111 61 Q95 44 82 43 Q61 55 45 71Z" fill="#71452f"/>
+      <path d="M100 34 Q128 17 128 37 Q124 49 105 45Z" fill="#d87570"/>
+      <circle cx="105" cy="39" r="5" fill="#f3d16c"/>
+      <ellipse cx="64" cy="67" rx="3" ry="4" fill="#49352d"/>
+      <ellipse cx="87" cy="67" rx="3" ry="4" fill="#49352d"/>
+      <path d="M68 81 Q76 89 84 81" stroke="#a75d50" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="55" cy="79" r="5" fill="#e99b8d" opacity=".7"/>
+      <circle cx="97" cy="79" r="5" fill="#e99b8d" opacity=".7"/>
+
+      <!-- Sparkles -->
+      <path d="M24 35 L27 43 L35 46 L27 49 L24 57 L21 49 L13 46 L21 43Z" fill="#e5bd55"/>
+      <path d="M128 85 L130 90 L135 92 L130 94 L128 99 L126 94 L121 92 L126 90Z" fill="#e5bd55"/>
+    </svg>
+    <div class="caption">Keep shining, Paola ♡</div>
+  </div>
+</div>
+
+<!-- PAGE 1 -->
+<section class="page active" id="page1">
+  <div class="paper center">
+    <div class="eyebrow">A little something made with care</div>
+    <div class="script">For Paola</div>
+    <h1>A Special Day, A Special You</h1>
+    <div class="divider">✿ ✧ 🌻 ✧ ✿</div>
+    <p class="cover-text">
+      A small corner of the internet, filled with words,
+      memories, and sincere wishes for your special day.
+    </p>
+    <p class="subtitle">January 2027 · Your 18th Birthday</p>
+    <button class="primary" onclick="showPage(2)">Open your birthday letter ✧</button>
+    <div class="divider">🌼 ✧ 🌼</div>
+    <p class="subtitle">Made with sincerity and a little sunshine.</p>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page" id="page2">
+  <div class="paper">
+    <div class="center">
+      <div class="eyebrow">A celebration of you</div>
+      <div class="script">Happy 18th Birthday!</div>
+      <h1>Happy 18th Birthday, Pao!</h1>
+      <div class="divider">🌻 ✧ 🌼 ✧ 🌻</div>
+    </div>
+
+    <div class="photo-frame">
+      <img src="https://user85907.na.imgto.link/public/20261226/6ac094fbf4c51014d1e44f3d-happy.avif" alt="Paola's birthday photo">
+    </div>
+
+    <div class="message">
+      <p>You know how much I care about you and how much your presence means to me. You have become one of the closest people in my life, and I hope you know how much I appreciate having you around.</p>
+
+      <p>I'm sorry for all the times I've annoyed you, for the moments when I have made you uncomfortable, and for the times you've felt embarrassed because of me. I'm also sorry if my feelings have placed you in a situation you never wanted to be in. I never wanted to make things difficult for you.</p>
+
+      <p>On your special day, I want to thank you for everything. I honestly wouldn't be where I am today without having met someone like you. Ikaw nga ang isa sa mga taong hinahangaan ko. Your intelligence, leadership, confidence, and the way you connect with other people are things I genuinely look up to. Thank you for becoming one of my inspirations and for motivating me to become a better version of myself.</p>
+
+      <p>Thank you for being there, even during moments when things feel a little awkward between us. I understand that there are boundaries, and I respect them. Your feelings are valid, and I don't want you to feel obligated to give me anything in return.</p>
+
+      <p>For your 18th birthday, I pray that God blesses you with more birthdays to celebrate, good health, genuine happiness, meaningful friendships, and healthy relationships. May He continue to guide you in every decision you make and protect you wherever life takes you.</p>
+
+      <p>Malapit na tayo sa katotohanan, and whatever that truth may be, I want you to know that I am willing to support you. I will respect your choices, even when they are different from what I hope for. Above everything, I pray that God keeps you safe and happy. Your presence is something I have always been grateful for, and I hope life gives you every beautiful thing you deserve.</p>
+    </div>
+
+    <div class="divider">✿ 🌻 ✿</div>
+    <div class="center">
+      <button class="primary" onclick="showPage(3)">One last page →</button>
+      <button class="secondary" onclick="showPage(1)">← Back</button>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page" id="page3">
+  <div class="paper">
+    <div class="center">
+      <div class="eyebrow">A few words I wanted to share</div>
+      <div class="script">From the heart</div>
+      <h2>A Message From the Heart</h2>
+      <div class="divider">🌼 ✧ 🌻 ✧ 🌼</div>
+    </div>
+
+    <div class="message">
+      <p><strong>Dear Paola,</strong></p>
+
+      <p>Ilang beses ko mang pigilan ang sarili ko, ilang beses ko mang subukang lumayo, umiwas, hindi mamansin, at kalimutan ang nararamdaman ko, I always find myself coming back to the same realization: ikaw pa rin.</p>
+
+      <p>Hindi ko na rin alam kung paano ibabalik ang dating sitwasyon natin, or kung posible pa bang maging ganoon ulit ang lahat. But one thing I know is that I'm genuinely sorry for the times my feelings have made you uncomfortable. Hindi ko naman ginustong ilagay ka sa sitwasyong hindi mo hinihingi. I know I cannot blame you for not feeling the same way, because feelings are never something that should be forced.</p>
+
+      <p>Minsan naiisip ko rin kung ano ba ang mayroon ako na maaari mong hangaan. I know I still have so much to improve in myself, and there are times when I feel like I've already lost even before I had the chance to show you who I really am. But I don't want to spend my time comparing myself to others or pretending to be someone I'm not.</p>
+
+      <p>Instead, I want to work on myself. I want to grow, achieve things, and become someone I can genuinely be proud of. Not just because I want you to notice me, but because meeting you made me realize that I have so much more to become. Of course, a part of me hopes that someday, through my actions, achievements, and the person I am becoming, you'll get to see why I admire you so much.</p>
+
+      <p><strong>If there's one thing I would still hope for, it is the chance to court you.</strong></p>
+
+      <p>Gusto kitang makilala pa nang mas malalim, hindi lamang bilang taong hinahangaan ko from a distance, but as someone I would genuinely like to understand. I want to show you my intentions through consistency, respect, and actions rather than promises alone.</p>
+
+      <p>I am willing to be patient, but I also understand that waiting does not mean you owe me an answer or that you have to change your feelings for me. I respect your pace, your decisions, and whatever makes you comfortable. I don't want you to feel pressured by the love I am willing to give.</p>
+
+      <p>Hindi ko hinihiling na suklian mo agad ang nararamdaman ko. Ang hiling ko lang ay sana, kung maaari at kung komportable ka, mabigyan mo ako ng pagkakataong ipakita kung sino ako at kung gaano ako kaseryoso sa intensyon ko sa iyo.</p>
+
+      <p>I don't know what the future holds for us. I don't even know if the things I quietly hope for will ever happen. But I hope that, whatever happens, you will never regret being someone who became an important part of my life.</p>
+
+      <p><strong>Happy 18th birthday again, Paola.</strong></p>
+
+      <p>You deserve a life filled with beautiful opportunities, genuine people, and endless reasons to be happy.</p>
+
+      <p>And if there's one thing I want you to remember, it is this: I never wanted to be someone who would make your life heavier. I only wanted to be someone who could make it a little brighter.</p>
+    </div>
+
+    <div class="divider">🌻 ✧ 🌼 ✧ 🌻</div>
+    <p class="signoff">With all sincerity,</p>
+    <div class="signature">Mark Gil</div>
+
+    <div class="center">
+      <p class="subtitle">May your days always have a little sunshine. 🌻</p>
+      <button class="secondary" onclick="showPage(2)">← Back to birthday letter</button>
+      <button class="primary" onclick="showPage(1)">Return to beginning ✧</button>
+    </div>
+  </div>
+</section>
+
+<script>
+function showPage(number) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById('page' + number).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+const music = document.getElementById('music');
+const musicButton = document.getElementById('musicButton');
+
+async function toggleMusic() {
+  if (!music.paused) {
+    music.pause();
+    musicButton.textContent = '♫ Play music';
+    return;
+  }
+
+  try {
+    await music.play();
+    musicButton.textContent = '♫ Pause music';
+  } catch (error) {
+    musicButton.textContent = '♫ Tap to play';
+  }
+}
+
+music.addEventListener('play', () => {
+  musicButton.textContent = '♫ Pause music';
+});
+
+music.addEventListener('pause', () => {
+  musicButton.textContent = '♫ Play music';
+});
+
+// Attempt autoplay; some browsers require a tap first.
+window.addEventListener('load', () => {
+  music.play().catch(() => {
+    musicButton.textContent = '♫ Play music';
+  });
+});
+
+// Falling petals and little sparkles.
+const petalContainer = document.getElementById('petals');
+const symbols = ['✿', '❀', '✧', '🌼'];
+
+for (let i = 0; i < 22; i++) {
+  const petal = document.createElement('span');
+  petal.className = 'petal';
+  petal.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+  petal.style.left = Math.random() * 100 + '%';
+  petal.style.animationDuration = (9 + Math.random() * 12) + 's';
+  petal.style.animationDelay = (-Math.random() * 18) + 's';
+  petal.style.fontSize = (12 + Math.random() * 14) + 'px';
+  petalContainer.appendChild(petal);
+}
+</script>
+
+</body>
+</html>
